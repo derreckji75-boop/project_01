@@ -1,9 +1,32 @@
-﻿from main import greet, add
+import pytest
+from main import greet, add, subtract, multiply, divide
 
 
 def test_greet():
     assert greet("Alice") == "Hello, Alice!"
 
 
+def test_greet_empty_name_raises():
+    with pytest.raises(ValueError):
+        greet("")
+
+
 def test_add():
     assert add(2, 3) == 5
+
+
+def test_subtract():
+    assert subtract(10, 4) == 6
+
+
+def test_multiply():
+    assert multiply(3, 7) == 21
+
+
+def test_divide():
+    assert divide(10, 2) == 5.0
+
+
+def test_divide_by_zero_raises():
+    with pytest.raises(ValueError):
+        divide(5, 0)
